@@ -1,0 +1,80 @@
+{
+  "default_settings": {
+    "anthropic_model": "claude-sonnet-4-20250514",
+    "max_tokens": 45000,
+    "temperature": 0.3,
+    "max_file_size_kb": 2000,
+    "max_workers": 1,
+    "cache_enabled": true,
+    "chunk_size_lines": 200,
+    "max_retries": 3,
+    "retry_delay": 2,
+    "sequential_perspectives": false,
+    "output_directory": "modules",
+    "enable_cursor_integration": true,
+    "enable_tdd_validation": true,
+    "enable_security_checks": true
+  },
+  "code_generation": {
+    "languages": {
+      "python": {
+        "framework": "fastapi",
+        "testing_framework": "pytest",
+        "orm": "sqlalchemy",
+        "async_support": true
+      },
+      "javascript": {
+        "framework": "express",
+        "testing_framework": "jest",
+        "orm": "prisma",
+        "async_support": true
+      },
+      "typescript": {
+        "framework": "nestjs",
+        "testing_framework": "jest",
+        "orm": "typeorm",
+        "async_support": true
+      }
+    },
+    "patterns": {
+      "architecture": "clean_architecture",
+      "api_style": "restful",
+      "error_handling": "comprehensive",
+      "logging": "structured",
+      "monitoring": "prometheus_grafana"
+    }
+  },
+  "quality_standards": {
+    "test_coverage_minimum": 90,
+    "complexity_threshold": 10,
+    "security_scan": true,
+    "performance_requirements": {
+      "api_response_time_ms": 200,
+      "memory_usage_mb": 512,
+      "cpu_usage_percent": 80
+    }
+  },
+  "integration_points": {
+    "databases": ["postgresql", "mysql", "mongodb"],
+    "caches": ["redis", "memcached"],
+    "message_queues": ["rabbitmq", "kafka", "sqs"],
+    "monitoring": ["prometheus", "grafana", "jaeger"],
+    "logging": ["elasticsearch", "logstash", "kibana"]
+  },
+  "file_templates": {
+    "python_module": {
+      "structure": [
+        "app/",
+        "app/main.py",
+        "app/models/",
+        "app/api/",
+        "app/core/",
+        "app/tests/",
+        "requirements.txt",
+        "Dockerfile",
+        "docker-compose.yml",
+        "README.md"
+      ]
+    }
+  }
+}

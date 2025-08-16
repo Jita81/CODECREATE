@@ -1,0 +1,99 @@
+{
+  "microservice_type": "notification-service-api",
+  "domain": "communication",
+  "module_type": "UTILITY",
+  "tdd_tests": [
+    {
+      "test_name": "test_send_email_notification_success",
+      "description": "Successfully send email notification with template",
+      "expected_behavior": "Returns 200 status with message ID and delivery confirmation"
+    },
+    {
+      "test_name": "test_send_sms_notification_success",
+      "description": "Successfully send SMS notification to valid phone number",
+      "expected_behavior": "Returns 200 status with SMS ID and delivery status"
+    },
+    {
+      "test_name": "test_send_push_notification_success",
+      "description": "Successfully send push notification to mobile device",
+      "expected_behavior": "Returns 200 status with notification ID and device acknowledgment"
+    },
+    {
+      "test_name": "test_bulk_notification_send",
+      "description": "Send notifications to multiple recipients efficiently",
+      "expected_behavior": "Processes all recipients, returns batch status with individual results"
+    },
+    {
+      "test_name": "test_notification_template_rendering",
+      "description": "Render notification template with dynamic data",
+      "expected_behavior": "Returns properly formatted message with substituted variables"
+    },
+    {
+      "test_name": "test_notification_preferences_handling",
+      "description": "Respect user notification preferences and opt-outs",
+      "expected_behavior": "Filters notifications based on user preferences, logs opted-out attempts"
+    },
+    {
+      "test_name": "test_notification_retry_mechanism",
+      "description": "Retry failed notifications with exponential backoff",
+      "expected_behavior": "Retries failed notifications, respects max attempts, logs failures"
+    }
+  ],
+  "requirements": {
+    "performance": "< 100ms for single notifications, < 2s for bulk (1000+ recipients)",
+    "security": "Encryption in transit, PII protection, secure template rendering",
+    "integration": ["sendgrid-api", "twilio-api", "firebase-messaging", "user-service", "template-service"],
+    "scalability": "Support 100,000+ notifications per minute, queue-based processing",
+    "compliance": "CAN-SPAM compliance, GDPR consent tracking, opt-out handling"
+  },
+  "infrastructure": {
+    "database": "postgresql",
+    "cache": "redis",
+    "message_queue": "rabbitmq",
+    "monitoring": ["prometheus", "grafana"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/notifications/email",
+        "method": "POST",
+        "description": "Send email notification"
+      },
+      {
+        "path": "/api/v1/notifications/sms",
+        "method": "POST",
+        "description": "Send SMS notification"
+      },
+      {
+        "path": "/api/v1/notifications/push",
+        "method": "POST",
+        "description": "Send push notification"
+      },
+      {
+        "path": "/api/v1/notifications/bulk",
+        "method": "POST",
+        "description": "Send bulk notifications"
+      },
+      {
+        "path": "/api/v1/notifications/{notification_id}/status",
+        "method": "GET",
+        "description": "Get notification delivery status"
+      },
+      {
+        "path": "/api/v1/notifications/preferences/{user_id}",
+        "method": "GET",
+        "description": "Get user notification preferences"
+      },
+      {
+        "path": "/api/v1/notifications/preferences/{user_id}",
+        "method": "PUT",
+        "description": "Update user notification preferences"
+      },
+      {
+        "path": "/api/v1/notifications/templates",
+        "method": "GET",
+        "description": "List available notification templates"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  codecreate:
+    build: .
+    container_name: codecreate
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - CODECREATE_CONFIG=/app/codecreate_config.json
+      - PYTHONPATH=/app
+    volumes:
+      - ./modules:/app/modules
+      - ./specifications:/app/specifications
+      - ./logs:/app/logs
+      - ./examples:/app/examples:ro
+    working_dir: /app
+    command: --specs "/app/specifications/*.json" --output-format markdown
+    
+  # Optional: Redis for caching (if using advanced features)
+  redis:
+    image: redis:7-alpine
+    container_name: codecreate-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    
+  # Optional: PostgreSQL for metadata storage
+  postgres:
+    image: postgres:15-alpine
+    container_name: codecreate-postgres
+    environment:
+      - POSTGRES_DB=codecreate
+      - POSTGRES_USER=codecreate
+      - POSTGRES_PASSWORD=codecreate
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  redis_data:
+  postgres_data:

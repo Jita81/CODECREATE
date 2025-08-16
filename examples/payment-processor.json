@@ -1,0 +1,80 @@
+{
+  "microservice_type": "payment-processor-api",
+  "domain": "e-commerce",
+  "module_type": "CORE",
+  "tdd_tests": [
+    {
+      "test_name": "test_process_payment_success",
+      "description": "Successfully process a valid payment with credit card",
+      "expected_behavior": "Returns 201 status with transaction ID and payment confirmation"
+    },
+    {
+      "test_name": "test_process_payment_insufficient_funds",
+      "description": "Handle payment failure due to insufficient funds",
+      "expected_behavior": "Returns 402 status with appropriate error message"
+    },
+    {
+      "test_name": "test_process_payment_invalid_card",
+      "description": "Handle payment failure due to invalid credit card",
+      "expected_behavior": "Returns 400 status with card validation error"
+    },
+    {
+      "test_name": "test_refund_payment_success",
+      "description": "Successfully process a refund for existing payment",
+      "expected_behavior": "Returns 200 status with refund confirmation and updated balance"
+    },
+    {
+      "test_name": "test_get_payment_status",
+      "description": "Retrieve payment status by transaction ID",
+      "expected_behavior": "Returns payment details with current status and metadata"
+    },
+    {
+      "test_name": "test_webhook_payment_notification",
+      "description": "Handle payment gateway webhook notifications",
+      "expected_behavior": "Processes webhook, updates payment status, sends confirmation"
+    }
+  ],
+  "requirements": {
+    "performance": "< 500ms response time for payments, < 100ms for status checks",
+    "security": "PCI DSS compliance, AES-256 encryption, tokenization, fraud detection",
+    "integration": ["stripe-api", "paypal-api", "fraud-detection-service", "notification-service", "audit-service"],
+    "scalability": "Support 10,000+ concurrent payments, auto-scaling",
+    "compliance": "PCI DSS Level 1, SOX compliance, data residency requirements"
+  },
+  "infrastructure": {
+    "database": "postgresql",
+    "cache": "redis",
+    "message_queue": "kafka",
+    "monitoring": ["prometheus", "grafana", "jaeger"]
+  },
+  "apis": {
+    "endpoints": [
+      {
+        "path": "/api/v1/payments/process",
+        "method": "POST",
+        "description": "Process a new payment transaction"
+      },
+      {
+        "path": "/api/v1/payments/{payment_id}/status",
+        "method": "GET",
+        "description": "Get payment status by ID"
+      },
+      {
+        "path": "/api/v1/payments/{payment_id}/refund",
+        "method": "POST",
+        "description": "Process refund for existing payment"
+      },
+      {
+        "path": "/api/v1/payments/webhook",
+        "method": "POST",
+        "description": "Webhook endpoint for payment gateway notifications",
+        "authentication": false
+      },
+      {
+        "path": "/api/v1/payments/history",
+        "method": "GET",
+        "description": "Get payment history for user"
+      }
+    ]
+  }
+}

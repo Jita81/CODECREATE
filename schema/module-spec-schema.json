@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Module Specification Schema",
+  "description": "Schema for CodeCreate module specifications",
+  "type": "object",
+  "required": [
+    "microservice_type",
+    "domain", 
+    "module_type",
+    "tdd_tests",
+    "requirements",
+    "infrastructure",
+    "apis"
+  ],
+  "properties": {
+    "microservice_type": {
+      "type": "string",
+      "description": "Type/name of the microservice",
+      "examples": ["user-authentication-api", "payment-processor", "notification-service"]
+    },
+    "domain": {
+      "type": "string", 
+      "description": "Business domain this module belongs to",
+      "examples": ["identity-management", "e-commerce", "communication"]
+    },
+    "module_type": {
+      "type": "string",
+      "enum": ["CORE", "UTILITY", "INTEGRATION"],
+      "description": "Type of module - CORE for business logic, UTILITY for shared services, INTEGRATION for external connections"
+    },
+    "tdd_tests": {
+      "type": "array",
+      "description": "Array of TDD test specifications",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["test_name", "description", "expected_behavior"],
+        "properties": {
+          "test_name": {
+            "type": "string",
+            "pattern": "^test_[a-z_]+$",
+            "description": "Test function name following test_ convention"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Human-readable description of what the test validates"
+          },
+          "expected_behavior": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Expected behavior when test passes"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "required": ["performance", "security", "integration", "scalability", "compliance"],
+      "properties": {
+        "performance": {
+          "type": "string",
+          "description": "Performance requirements (e.g., response times, throughput)"
+        },
+        "security": {
+          "type": "string", 
+          "description": "Security requirements and standards"
+        },
+        "integration": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "External services this module needs to integrate with"
+        },
+        "scalability": {
+          "type": "string",
+          "description": "Scalability requirements (e.g., concurrent users, load)"
+        },
+        "compliance": {
+          "type": "string",
+          "description": "Compliance standards (GDPR, SOC2, HIPAA, etc.)"
+        }
+      }
+    },
+    "infrastructure": {
+      "type": "object",
+      "required": ["database", "cache", "message_queue", "monitoring"],
+      "properties": {
+        "database": {
+          "type": "string",
+          "enum": ["postgresql", "mysql", "mongodb", "sqlite"],
+          "description": "Primary database technology"
+        },
+        "cache": {
+          "type": "string",
+          "enum": ["redis", "memcached", "in-memory"],
+          "description": "Caching technology"
+        },
+        "message_queue": {
+          "type": "string", 
+          "enum": ["rabbitmq", "kafka", "sqs", "none"],
+          "description": "Message queue technology"
+        },
+        "monitoring": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["prometheus", "grafana", "jaeger", "elasticsearch", "logstash", "kibana"]
+          },
+          "description": "Monitoring and observability tools"
+        }
+      }
+    },
+    "apis": {
+      "type": "object",
+      "required": ["endpoints"],
+      "properties": {
+        "endpoints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["path", "method", "description"],
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^/api/v[0-9]+/.*",
+                "description": "API endpoint path with version"
+              },
+              "method": {
+                "type": "string",
+                "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"],
+                "description": "HTTP method"
+              },
+              "description": {
+                "type": "string",
+                "minLength": 5,
+                "description": "Description of what this endpoint does"
+              },
+              "authentication": {
+                "type": "boolean",
+                "default": true,
+                "description": "Whether this endpoint requires authentication"
+              },
+              "rate_limit": {
+                "type": "object",
+                "properties": {
+                  "requests_per_minute": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "burst_limit": {
+                    "type": "integer", 
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "enum": ["python", "javascript", "typescript", "go", "rust"],
+      "default": "python",
+      "description": "Programming language for implementation"
+    },
+    "framework": {
+      "type": "string",
+      "description": "Web framework to use (auto-selected based on language if not specified)"
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0.0",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Module version"
+    }
+  },
+  "additionalProperties": false
+}
